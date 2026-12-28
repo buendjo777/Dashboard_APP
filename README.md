@@ -1,6 +1,6 @@
 # Desk for Mac
 
-My personal life manager: a native macOS app that answers "what now?" in one glance. Ten tabs: **Today, Studying, Projects, Internship apps, Uni apps, Tutoring, History, Finance, Health, System.**
+My personal life manager: a native macOS app that answers "what now?" in one glance. Eleven tabs: **Today, Year, Studying, Projects, Internship apps, Uni apps, Tutoring, History, Finance, Health, System.**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="design/screenshots/today-dark.jpg">

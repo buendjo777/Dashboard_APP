@@ -3,7 +3,7 @@
 **The canonical spec for the app.** It lives in this repo (`buendjo777/Dashboard_APP`). A summary and the status are in a private Claude project (`claude/desk-app.md`); the nightly agents, the vault and the safety rules are in `claude/life-os.md` there.
 
 ## What it is
-A native macOS app called **Desk**: a full window, not a menu-bar widget or a web view. Ten tabs: **Today, Studying, Projects, Internship apps, Uni apps, Tutoring, History, Finance, Health, System.** It reads what the nightly cloud agents write into Jose's private vault (`jose-brain`), Jose's own notes and his Mac calendar, and hands work back to Claude in one click. It ships with `demo-vault/`, invented data for every tab, which is also the portfolio showcase.
+A native macOS app called **Desk**: a full window, not a menu-bar widget or a web view. Eleven tabs: **Today, Year, Studying, Projects, Internship apps, Uni apps, Tutoring, History, Finance, Health, System.** It reads what the nightly cloud agents write into Jose's private vault (`jose-brain`), Jose's own notes and his Mac calendar, and hands work back to Claude in one click. It ships with `demo-vault/`, invented data for every tab, which is also the portfolio showcase.
 
 ## How to build it
 - **All at once.** One build session builds everything in this spec, following "Build order". No phases, no dates.
