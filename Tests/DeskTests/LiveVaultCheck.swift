@@ -14,6 +14,7 @@ final class LiveVaultCheck: XCTestCase {
         let d = Derived(data: data, now: Date())
         print("LIVE greeting: \(d.greeting)")
         print("LIVE summary: \(d.todaySummary.map(\.text).joined())")
+        print("LIVE three: \(d.moves().map(\.kind.rawValue).joined(separator: ", ")) · applying \(d.applying) · openings kept \(d.applyNow.count)")
         print("LIVE run status: \(d.runStatus.level.word) · last run \(d.runStatus.lastRunText ?? "none")")
         print("LIVE today: focus \(d.focus.count), due \(d.dueToday.count), to do \(d.toDo.count), leftovers \(d.leftovers.count), to confirm \(d.toConfirm.count)")
         print("LIVE deadlines: \(d.deadlines.prefix(5).map { "\($0.short) \($0.daysLeft) d" })")

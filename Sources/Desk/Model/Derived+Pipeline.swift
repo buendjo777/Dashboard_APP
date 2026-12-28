@@ -30,6 +30,13 @@ extension Derived {
 
     // MARK: Internships
 
+    /// Whether he is applying now: his internship project (`projects/internship….md`) is active, or there is none. Waiting or frozen,
+    /// the openings stay in their own tab and nothing asks for them: not today's three, not the check on the weekly scan.
+    var applying: Bool {
+        let own = data.projects.filter { $0.path.lowercased().hasPrefix("projects/internship") }
+        return own.isEmpty || own.contains { $0.status == .active }
+    }
+
     /// "not_contacted" → "Not contacted".
     static func label(_ raw: String) -> String {
         let text = raw.replacingOccurrences(of: "_", with: " ")
@@ -160,7 +167,7 @@ extension Derived {
     }
 
     /// The day the weekly runs last came, once they are a day late: the scan of the openings (Mondays), and what the Sunday run compares with his notes on claude.ai.
-    var scanMissedSince: Date? { data.openingsChecked.flatMap(late) }
+    var scanMissedSince: Date? { applying ? data.openingsChecked.flatMap(late) : nil }
     var sundayMissed: [(what: String, since: Date)] {
         [("contacts", data.contactsChecked), ("deadlines", data.deadlinesChecked)].compactMap { what, day in day.flatMap(late).map { (what, $0) } }
     }

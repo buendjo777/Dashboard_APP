@@ -216,6 +216,31 @@ final class WriteTests: XCTestCase {
         XCTAssertNil(Links.gmail(thread: "abc/../x"))
     }
 
+    /// With his internship project frozen, the card of a task ticks that one line of `TASKS.md`, and the board stays as it is.
+    @MainActor
+    func testTheTaskInTodaysThreeIsTicked() async throws {
+        let fm = FileManager.default
+        let vault = fm.temporaryDirectory.appendingPathComponent("desk-task-\(UUID().uuidString)")
+        defer { try? fm.removeItem(at: vault) }
+        try fm.copyItem(at: DemoVault.url, to: vault)
+        try "---\ntitle: Internship\nstatus: frozen\nnext: None\n---\n".write(to: vault.appendingPathComponent("projects/internship-2030.md"), atomically: true, encoding: .utf8)
+        let list = vault.appendingPathComponent(VaultData.tasksFile), board = vault.appendingPathComponent(VaultData.boardFile)
+        let before = try String(contentsOf: list, encoding: .utf8), openings = try? Data(contentsOf: board)
+        let prefs = Preferences(defaults: nil)
+        prefs.vaultPath = vault.path
+        prefs.wantsLive = true
+        let store = Store(prefs: prefs, calendar: FakeCalendar())
+        // In Live the clock is the real one: the dated tasks of the demo are over, the one without a date is still to do.
+        let move = try XCTUnwrap(store.moves.first)
+        XCTAssertEqual([move.kind.rawValue, move.title], ["To do", "Back up the tutoring folder"])
+        store.finish(move)
+        await store.settle()
+        XCTAssertEqual(try String(contentsOf: list, encoding: .utf8),
+                       before.replacingOccurrences(of: "- [ ] Back up the tutoring folder", with: "- [x] Back up the tutoring folder"))
+        XCTAssertEqual(try? Data(contentsOf: board), openings)
+        XCTAssertFalse(store.moves.contains { $0.id == move.id })
+    }
+
     /// Today's three and "add …" write like everything else: one line each, in the file it belongs to, and nothing in `agent/`.
     @MainActor
     func testTodaysThreeAndAQuickTaskChangeOneLineEach() async throws {

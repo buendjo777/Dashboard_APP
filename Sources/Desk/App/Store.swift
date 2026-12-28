@@ -456,6 +456,7 @@ final class Store {
         case .target(let id): (d.data.targets ?? []).first { $0.id == id }.map { setTargetStatus($0, to: TargetStatus.applied.boardWord) } ?? false
         case .person(let id): (d.data.people ?? []).first { $0.id == id }.map { setPersonStatus($0, to: PersonStatus.sent.boardWord) } ?? false
         case .check(let path, let line): toggleCheck(path: path, line: line)
+        case .task(let line): toggleCheck(path: VaultData.tasksFile, line: line)
         default: false
         }
         if taken { dayMoves.done.append(move.id) }

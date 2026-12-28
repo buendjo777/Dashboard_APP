@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Today's three: one opening, one person, one step of an application, from the lists that wait.
+/// Today's three: one opening (or one task, when he is not applying), one person, one step of an application, from the lists that wait.
 /// The first button writes it where it belongs and brings the next one; Skip puts it off until tomorrow.
 struct TodaysThree: View {
     @Environment(Store.self) private var store

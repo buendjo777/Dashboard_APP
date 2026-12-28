@@ -5,16 +5,16 @@ import Foundation
 extension Derived {
     // MARK: Today's three
 
-    /// One small thing from each pile that waits: an opening, a person, a step of an application.
+    /// One small thing from each pile that waits: an opening (or a task of his, when he is not applying), a person, a step of an application.
     struct Move: Identifiable, Hashable {
         enum Kind: String {
-            case target = "Apply", person = "Write to", step = "Next step"
+            case target = "Apply", task = "To do", person = "Write to", step = "Next step"
             /// The button that finishes it.
             var done: String {
                 switch self {
                 case .target: "Applied"
                 case .person: "Written"
-                case .step: "Done"
+                case .task, .step: "Done"
                 }
             }
         }
@@ -33,7 +33,14 @@ extension Derived {
 
     func moves(skipping skipped: Set<String> = []) -> [Move] {
         func fresh(_ move: Move) -> Bool { !skipped.contains(move.id) }
-        let target = openTargets.lazy.map { target in
+        let task = applying ? nil : toDo.lazy.map { task in
+            Move(id: "task.\(Self.key(task.title))", kind: .task, title: task.title, detail: task.section == "Inbox" ? "" : task.section,
+                 why: task.due.map { due in
+                     let days = cal.days(from: today, to: due)
+                     return days == 0 ? "Due today" : "Due in \(Self.plural(days, "day"))"
+                 } ?? "On your list", opens: .task(task.line))
+        }.first(where: fresh)
+        let target = !applying ? nil : openTargets.lazy.map { target in
             Move(id: "target.\(target.id)", kind: .target, title: target.company,
                  detail: [target.role, target.city].compactMap { $0 }.joined(separator: ", "),
                  why: daysLeft(target.deadline).map { "Closes in \(Self.plural($0, "day"))" }
@@ -45,7 +52,7 @@ extension Derived {
                  detail: [person.role, person.university ?? person.programme].compactMap { $0 }.joined(separator: ", "),
                  why: person.why ?? "Not contacted yet", opens: .person(person.id))
         }.first(where: fresh)
-        return [target, person, sharedStep(fresh)].compactMap { $0 }
+        return [target ?? task, person, sharedStep(fresh)].compactMap { $0 }
     }
 
     /// Of the steps that come next somewhere, the one most programmes still need; of two, the one due first.
@@ -67,7 +74,7 @@ extension Derived {
 
     /// Everything the three piles hold, and the day they are empty at three a day.
     var pile: (count: Int, done: Date)? {
-        let count = openTargets.count + people(status: .notContacted).count + openCards.map { $0.programme.items.filter { !$0.done }.count }.reduce(0, +)
+        let count = (applying ? openTargets.count : toDo.count) + people(status: .notContacted).count + openCards.map { $0.programme.items.filter { !$0.done }.count }.reduce(0, +)
         return count == 0 ? nil : (count, cal.add(days: (count - 1) / 3, to: today))
     }
 

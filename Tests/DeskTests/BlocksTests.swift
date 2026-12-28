@@ -45,6 +45,31 @@ final class BlocksTests: XCTestCase {
         XCTAssertNil(Derived(data: VaultData(), now: now).pile)
     }
 
+    /// With his internship project waiting or frozen nothing asks for the openings, and a task of his has their place. Their tab keeps them.
+    func testNotApplying() throws {
+        var data = d.data
+        data.openingsChecked = cal.add(days: -20, to: d.today)
+        data.projects.append(Project(path: "projects/internship-2030.md", title: "Internship", status: .active, next: "", items: []))
+        let on = Derived(data: data, now: now)
+        XCTAssertTrue(d.applying, "no such project")
+        XCTAssertTrue(on.applying)
+        XCTAssertEqual(on.moves(), d.moves())
+        XCTAssertNotNil(on.scanMissedSince)
+        for status in [ProjectStatus.waiting, .frozen] {
+            data.projects[data.projects.count - 1].status = status
+            let off = Derived(data: data, now: now)
+            XCTAssertFalse(off.applying)
+            XCTAssertEqual(off.moves().map(\.kind), [.task, .person, .step])
+            XCTAssertEqual(off.moves().first.map { [$0.title, $0.detail, $0.why] }, ["Renew the gym membership", "Admin", "Due today"])
+            let dated = Set(off.toDo.filter { $0.due != nil }.map { "task.\(Derived.key($0.title))" })
+            XCTAssertEqual(off.moves(skipping: dated).first.map { [$0.title, $0.why] }, ["Back up the tutoring folder", "On your list"])
+            let openings = on.applyNow.filter { $0.status == .open && !$0.gone && !on.lapsed($0) }.count
+            XCTAssertEqual(try XCTUnwrap(off.pile).count, try XCTUnwrap(on.pile).count - openings + off.toDo.count)
+            XCTAssertNil(off.scanMissedSince)
+            XCTAssertEqual(off.applyNow, on.applyNow)
+        }
+    }
+
     // MARK: Step grid
 
     func testTheScansLogIsNoNextStep() throws {
