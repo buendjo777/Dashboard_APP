@@ -125,7 +125,7 @@ Every countdown closes at the deadline's exact time, not at midnight, and follow
 1. **Today**
    - The greeting and one summary sentence built by code, e.g. "4 due today, 3 leftovers, 2 to confirm. 16 days to the exam, 19 to Alpine Tech."
    - **Deadlines** (the nearest three, days left) · the gauge (the day from 07:00 to 22:00 with its events, the time to the next one, and one piece on the rim per piece of today's work).
-   - **Today's list**, tabs Focus (the `today` rows) · Also due (TASKS.md items due today, minus titles already in Focus) · Leftovers (unticked items dated before today). Worked out by code; no AI.
+   - **Today's list**, tabs Focus (the `today` rows) · To do (every other open item of TASKS.md: by due date, then those without one, minus titles already in Focus) · Leftovers (unticked items dated before today). Worked out by code; no AI.
    - **Important emails**, tabs All · Needs reply · Deadline: sender, subject, summary, tag, Open in Gmail. As of the last run, not live. Tutoring email is never scanned.
    - A month calendar; **Needs confirmation** (ticks, and proposed events with Add and Dismiss; deadlines and changes to existing dates are always confirm-only; **Undo** takes back the last click, with the event it added or the task it ticked); today's **timeline**, where an event shows on every day it touches.
    - Drafts and Waiting open in the inspector.

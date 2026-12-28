@@ -6,7 +6,7 @@ save it, and Desk picks the change up on the next sync (⌘R).
 | File | What it feeds |
 |---|---|
 | `desk/settings.json` | Your name, currency and time zone |
-| `TASKS.md` | Today's list. `- [ ] Something 📅 2027-01-31` is a task with a due date |
+| `TASKS.md` | Today's list. `- [ ] Something 📅 2027-01-31` is a task with a due date; the date is optional |
 | `projects/*.md` | One file per project: a title, a status, a next step and a checklist |
 | `study/*.md` | Optional: a study plan with checklists, shown on Studying |
 | `uni/*.md`, `internships/board.json`, `tutoring/` | Optional: the other tabs stay empty until these exist |

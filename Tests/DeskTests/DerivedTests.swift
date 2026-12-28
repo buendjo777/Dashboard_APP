@@ -13,7 +13,11 @@ final class DerivedTests: XCTestCase {
     func testTodayLists() {
         XCTAssertEqual(d.focus.count, 3)
         XCTAssertEqual(d.dueToday.count, 4)
-        XCTAssertEqual(d.dueList.map(\.title), ["Renew the gym membership"])
+        // Every open task has a place: by date, then the one without a date.
+        XCTAssertEqual(d.toDo.map(\.title), ["Renew the gym membership", "Send Prof. Weber the programme list", "Ask Lakeside admissions about the CV format",
+                                             "Message two engineers in Zürich on LinkedIn", "Book the Harbor University info session", "Back up the tutoring folder"])
+        let shown = Set((d.toDo + d.leftovers).map(\.title) + d.focus.map(\.title))
+        XCTAssertEqual(d.data.tasks.filter { !$0.done && !shown.contains($0.title) }.map(\.title), [])
         XCTAssertEqual(d.leftovers.count, 3)
         XCTAssertEqual(d.toConfirm.count, 2)
     }

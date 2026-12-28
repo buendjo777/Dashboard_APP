@@ -82,7 +82,7 @@ No uppercase labels, no dots between words in Desk's own text. Titles from the v
 - **Welcome** uses the gauge to count its three steps.
 
 ## Per tab
-- **Today:** deadlines | gauge | timeline. Then today's three, today's list (Focus, Also due, Leftovers), important emails, needs confirmation; drafts, waiting, study today, the month.
+- **Today:** deadlines | gauge | timeline. Then today's three, today's list (Focus, To do, Leftovers), important emails, needs confirmation; drafts, waiting, study today, the month.
 - **Year:** spent, taught, trained | the year's dial | the day under the pointer. Then what goes with what.
 - **Studying:** the parts of the plan | gauge | today's target. Then Jose's own lists, the topics to review, theory and problems, past papers against the plan. Under them, as a second part with its own title, the quant plan.
 - **Studying, no exam ahead:** what to do now | gauge | the next three dates, "Plan and notes", and the parts of the plan. On the left the next step of one goal in large type, with one filled button: it opens what the step needs, and once that is open it is "Step done". Under the buttons four small lines: what the goal is about, the step after this one, when it is done, its time. Then the other goals of the week, each with its "Done when", the 15 minutes of every day, and what next week is about. In the parts of the plan the hot dot marks the one he is in; only this one and the next have a line of their own, and past ones are muted. Everything else is in the pop-up. What past weeks left open is one line and never red. The exam that is over is the last line of the page and opens in full.

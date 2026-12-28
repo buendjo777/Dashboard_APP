@@ -15,7 +15,7 @@ final class LiveVaultCheck: XCTestCase {
         print("LIVE greeting: \(d.greeting)")
         print("LIVE summary: \(d.todaySummary.map(\.text).joined())")
         print("LIVE run status: \(d.runStatus.level.word) · last run \(d.runStatus.lastRunText ?? "none")")
-        print("LIVE today: focus \(d.focus.count), due \(d.dueToday.count), leftovers \(d.leftovers.count), to confirm \(d.toConfirm.count)")
+        print("LIVE today: focus \(d.focus.count), due \(d.dueToday.count), to do \(d.toDo.count), leftovers \(d.leftovers.count), to confirm \(d.toConfirm.count)")
         print("LIVE deadlines: \(d.deadlines.prefix(5).map { "\($0.short) \($0.daysLeft) d" })")
         print("LIVE uni cards with a deadline: \(d.uniCards.filter { $0.deadline != nil }.count) of \(d.uniCards.count)")
         print("LIVE comparison sections found: \(data.unis.filter { d.comparison(for: $0) != nil }.count) of \(data.unis.count)")

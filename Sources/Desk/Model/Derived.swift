@@ -76,10 +76,12 @@ struct Derived {
         data.tasks.filter { task in !task.done && task.due.map { cal.isSameDay($0, today) } == true }
     }
 
-    /// The Due tab: due today, minus titles already in Focus.
-    var dueList: [TaskItem] {
+    /// The To do tab: every open task that is not late and not in Focus. By date, then those without one, in the order of the file.
+    var toDo: [TaskItem] {
         let inFocus = Set(focus.map { Self.key($0.title) })
-        return dueToday.filter { !inFocus.contains(Self.key($0.title)) }
+        return data.tasks
+            .filter { task in !task.done && (task.due ?? .distantFuture) >= today && !inFocus.contains(Self.key(task.title)) }
+            .sorted { ($0.due ?? .distantFuture, $0.line) < ($1.due ?? .distantFuture, $1.line) }
     }
 
     /// Unticked tasks dated before today.

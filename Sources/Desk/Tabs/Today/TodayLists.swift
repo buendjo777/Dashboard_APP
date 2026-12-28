@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// Today's list: Focus (the agent's rows), what else is due, and leftovers. Worked out by code.
+/// Today's list: Focus (the agent's rows), every other open task, and leftovers. Worked out by code.
 struct TodayList: View {
-    enum ListTab: Hashable { case focus, due, leftovers }
+    enum ListTab: Hashable { case focus, toDo, leftovers }
 
     @Environment(Store.self) private var store
     @Environment(\.theme) private var t
@@ -15,13 +15,13 @@ struct TodayList: View {
             SectionHeader(title: "Today's list") {
                 CountedTabs(items: [
                     .init(id: ListTab.focus, title: "Focus", count: d.focus.count),
-                    .init(id: ListTab.due, title: "Also due", count: d.dueList.count),
+                    .init(id: ListTab.toDo, title: "To do", count: d.toDo.count),
                     .init(id: ListTab.leftovers, title: "Leftovers", count: d.leftovers.count),
                 ], selection: $tab)
             }
             switch tab {
             case .focus: focusRows(d)
-            case .due: taskRows(d.dueList, d, empty: "Nothing else is due today.")
+            case .toDo: taskRows(d.toDo, d, empty: "Nothing else to do.")
             case .leftovers: taskRows(d.leftovers, d, empty: "No leftovers. Clean slate.")
             }
         }
