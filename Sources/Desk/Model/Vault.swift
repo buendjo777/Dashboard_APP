@@ -35,17 +35,7 @@ struct VaultReader {
 
 /// Where the bundled demo vault lives: inside `Desk.app`, or the repo when run with `swift run`.
 enum DemoVault {
-    static let url: URL = {
-        if let bundled = Bundle.main.resourceURL?.appendingPathComponent("demo-vault"),
-           FileManager.default.fileExists(atPath: bundled.path) {
-            return bundled
-        }
-        // Sources/Desk/Model/Vault.swift → the repo root.
-        return URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("demo-vault")
-    }()
+    static let url = Bundled.url("demo-vault", inRepo: "demo-vault")
 }
 
 /// Everything Desk reads from a vault, already parsed.

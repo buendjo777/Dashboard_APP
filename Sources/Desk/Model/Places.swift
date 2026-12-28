@@ -9,17 +9,7 @@ enum Places {
     }()
 
     /// Inside `Desk.app`, or the repo when run with `swift run` or tested.
-    static let url: URL = {
-        if let bundled = Bundle.main.resourceURL?.appendingPathComponent("places.txt"),
-           FileManager.default.fileExists(atPath: bundled.path) {
-            return bundled
-        }
-        // Sources/Desk/Model/Places.swift → the repo root.
-        return URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("data/places.txt")
-    }()
+    static let url = Bundled.url("places.txt", inRepo: "data/places.txt")
 
     /// Upper case, accents dropped, anything but letters a space: the form the list is written in.
     static func normalize(_ text: String) -> [Substring] {

@@ -1,9 +1,9 @@
 #!/bin/bash
 # Installs the latest Desk for Mac from GitHub. No Xcode, no account, nothing else to download.
-#   curl -fsSL https://raw.githubusercontent.com/buendjo777/Life_Desk_App/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/buendjo777/Dashboard_APP/main/install.sh | bash
 set -euo pipefail
 
-URL="https://github.com/buendjo777/Life_Desk_App/releases/latest/download/Desk.zip"
+URL="https://github.com/buendjo777/Dashboard_APP/releases/latest/download/Desk.zip"
 
 if [ "$(uname)" != Darwin ]; then
   echo "Desk is a Mac app." >&2

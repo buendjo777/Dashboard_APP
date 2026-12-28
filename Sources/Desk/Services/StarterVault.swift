@@ -17,24 +17,14 @@ enum StarterVault {
     static let weekDays = 6
     /// Setup → "Fill it in with Claude": the work order Claude opens with. It names the folder and the guide
     /// in it, and carries nothing about the person.
-    static let claudeSeed = "Help me set up my Desk vault, the folder ~/Desk on my Mac. Its CLAUDE.md lists the file formats (also at github.com/buendjo777/Life_Desk_App, starter-vault/CLAUDE.md). Ask me what I study, my projects and my deadlines, one question at a time, then give me each file to save."
+    static let claudeSeed = "Help me set up my Desk vault, the folder ~/Desk on my Mac. Its CLAUDE.md lists the file formats (also at github.com/buendjo777/Dashboard_APP, starter-vault/CLAUDE.md). Ask me what I study, my projects and my deadlines, one question at a time, then give me each file to save."
 
     struct Failure: Error, LocalizedError {
         let message: String
         var errorDescription: String? { message }
     }
 
-    static let url: URL = {
-        if let bundled = Bundle.main.resourceURL?.appendingPathComponent(folderName),
-           FileManager.default.fileExists(atPath: bundled.path) {
-            return bundled
-        }
-        // Sources/Desk/Services/StarterVault.swift → the repo root.
-        return URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent(folderName)
-    }()
+    static let url = Bundled.url(folderName, inRepo: folderName)
 
     /// A folder that already holds a vault: Desk opens it instead of writing over it.
     static func isVault(_ folder: URL) -> Bool {

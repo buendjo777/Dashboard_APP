@@ -1,5 +1,5 @@
 import SwiftUI
-// The theme, the glass and motion components and the backdrop layers live in DeskKit, shared with AboutJose.
+// The theme, the glass and motion components and the backdrop layers live in DeskKit.
 // Exported once here, so every file in Desk (and the tests) sees them as before.
 @_exported import DeskKit
 

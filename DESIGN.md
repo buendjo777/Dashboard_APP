@@ -1,10 +1,10 @@
 # Desk — design: "the instrument"
 
-This is the branch `desk-base`: one app, two looks. This file describes the instrument look, which is the default, and then what glass changes. The earlier app (glass cards, sidebar, tide) is on `main`, with its own copy of this file. Pictures: `design/redesign/` (three of the glass look begin with `glass-`); the quant plan is `quant-*` in `design/screenshots/`.
+One app, two looks. This file describes the instrument look, which is the default, and then what glass changes. Pictures of every screen, light and dark: `design/screenshots/` (the glass look begins with `glass-`, the quant plan with `quant-` and `guide-`). The first app, with glass cards and a sidebar, is version 1.1 in the history.
 
 **The idea.** Desk is a car's instrument, not a dashboard of cards. Jose asked for "more expensive, like Apple or Tesla" and "heavy", and he likes cars. So: one matte sheet, hairlines, wide numbers, and one gauge in the middle of every tab. It answers one question before anything is read: am I on time?
 
-**Two looks, one kit.** `Theme.look` in DeskKit is `.glass` or `.instrument`. Desk has both, as Style in Customise; About Jose is always glass. A token that differs is written `by(glass, instrument)`, so a new block is drawn once and works in both. Changing Desk must leave About Jose's pictures byte for byte the same. **Glass** today has the earlier colours, type, rounded chips and the gradient behind; the structure, the bar and the gauge are shared. Its sidebar, moving background and cards are still to come.
+**Two looks, one kit.** `Theme.look` in DeskKit is `.glass` or `.instrument`. Desk has both, as Style in Customise. A token that differs is written `by(glass, instrument)`, so a new block is drawn once and works in both. **Glass** today has the earlier colours, type, rounded chips and the gradient behind; the structure, the bar and the gauge are shared. Its sidebar, moving background and cards are still to come.
 
 ## Rules
 1. **The needle is now.** On every tab it stands at today, on that tab's own scale. The hot colour marks now and nothing else: the needle, the time under it, today in the calendar, this month in a chart.

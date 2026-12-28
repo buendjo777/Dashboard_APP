@@ -28,7 +28,7 @@ public extension EnvironmentValues {
     }
 
     /// Use Apple's Liquid Glass (macOS 26) where a component offers it. Off by default, so Desk and every snapshot keep today's glass;
-    /// AboutJose turns it on. Even when on, it is never drawn offscreen (`ImageRenderer` cannot draw it).
+    /// the portfolio (Portfolio_APP) turns it on. Even when on, it is never drawn offscreen (`ImageRenderer` cannot draw it).
     var liquidGlass: Bool {
         get { self[LiquidGlassKey.self] }
         set { self[LiquidGlassKey.self] = newValue }

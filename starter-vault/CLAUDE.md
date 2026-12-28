@@ -1,6 +1,6 @@
 # This folder is a Desk vault
 
-Desk for Mac (github.com/buendjo777/Life_Desk_App) shows what is in these plain text files. If you are an AI
+Desk for Mac (github.com/buendjo777/Dashboard_APP) shows what is in these plain text files. If you are an AI
 assistant helping the owner set it up: ask what they study, their projects and their deadlines, then write
 the files below. Keep to these formats exactly; Desk ignores what it cannot parse. Working examples of every
 file are in `demo-vault/` in the repository.

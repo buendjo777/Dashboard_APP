@@ -1,6 +1,6 @@
 # Desk for Mac — build spec
 
-**The canonical spec for the app.** It lives in this repo (`buendjo777/Life_Desk_App`). A summary and the status are in a private Claude project (`claude/desk-app.md`); the nightly agents, the vault and the safety rules are in `claude/life-os.md` there.
+**The canonical spec for the app.** It lives in this repo (`buendjo777/Dashboard_APP`). A summary and the status are in a private Claude project (`claude/desk-app.md`); the nightly agents, the vault and the safety rules are in `claude/life-os.md` there.
 
 ## What it is
 A native macOS app called **Desk**: a full window, not a menu-bar widget or a web view. Ten tabs: **Today, Studying, Projects, Internship apps, Uni apps, Tutoring, History, Finance, Health, System.** It reads what the nightly cloud agents write into Jose's private vault (`jose-brain`), Jose's own notes and his Mac calendar, and hands work back to Claude in one click. It ships with `demo-vault/`, invented data for every tab, which is also the portfolio showcase.
@@ -35,7 +35,7 @@ Mac: macOS Calendar (Google account added) ──EventKit──▶ Desk.app
 Mac: tutoring/ (inside the vault folder, gitignored) ──read/write──▶ Desk.app
 Phone: the web Desk (claude.ai) reads the same snapshot rows
 ```
-- **Two repos.** This one (`Life_Desk_App`): the app and `demo-vault/`, public later. `jose-brain`: the private vault, never published.
+- **Two repos.** This one (`Dashboard_APP`): the app and `demo-vault/`, public later. `jose-brain`: the private vault, never published.
 - **Modes.** *Live* reads the vault path set in Settings (default `~/jose-brain`). *Demo* reads the bundled `demo-vault/` and pins the clock to `demo_today` from its `desk/settings.json`, so the demo always looks the same. Demo is the default until a live vault path is set and exists.
 - **Up to date (Live).** Every minute, and whenever the window comes back into view, Desk looks at the files' times and reads the vault again when one changed, so a note saved in Obsidian shows at once. While nobody can see the window (locked screen, Dock, another Space) nothing is drawn; it catches up when it is back in view. A change in the Mac's calendar is read 2 seconds after the last one.
 - **Sync (Live).** Desk need not stay open: it syncs the moment it opens, before the window is drawn. Then every 15 minutes, 3 minutes after the last change to a note, before the Mac sleeps, when Desk quits with unsent notes, when the window comes back into view 5 minutes or more after the last try, and on ⌘R. The minutes go by the clock, so a slowed-down app or a Mac that slept syncs as soon as it can. With `/usr/bin/git` and Jose's existing git credentials (`VaultGit`):

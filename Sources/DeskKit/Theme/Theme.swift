@@ -28,7 +28,7 @@ public struct Theme {
 
     /// The instrument look (Desk): one matte sheet, hairlines, one hot colour. DESIGN.md explains it.
     public var isInstrument: Bool { look == .instrument }
-    /// A token's value in each look. About Jose keeps the glass one.
+    /// A token's value in each look.
     private func by<Value>(_ glass: @autoclosure () -> Value, _ instrument: @autoclosure () -> Value) -> Value {
         look == .glass ? glass() : instrument()
     }
@@ -452,7 +452,7 @@ public enum Accent: String, CaseIterable {
 }
 
 /// Which design the tokens describe. The look is code, not a preference: each app sets its own.
-/// `instrument` is Desk's newer look, `glass` the earlier one; About Jose is always `glass`. The names are saved: never change them.
+/// `instrument` is Desk's newer look, `glass` the earlier one. The names are saved: never change them.
 public enum Look: String, CaseIterable, Sendable { case instrument, glass }
 
 public struct TextStyle {
