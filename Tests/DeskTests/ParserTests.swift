@@ -458,6 +458,9 @@ final class ParserTests: XCTestCase {
 
     func testMalformedMarkdownAndCSV() {
         XCTAssertEqual(Parse.tasks("", cal), [])
+        let commented = Parse.tasks("<!-- One per line:\n     - [ ] Task title 📅 2026-11-12 -->\n\n## Inbox\n- [ ] Call the lab <!-- today -->\n- [ ] Buy bread", cal)
+        XCTAssertEqual(commented.map(\.line), [4, 5], "an example inside a comment is not a task")
+        XCTAssertEqual(Parse.tasks("<!-- never closed\n- [ ] Call the lab", cal).map(\.title), ["Call the lab"])
         XCTAssertEqual(Parse.tasks("- [ ] no section 📅 not-a-date", cal).first?.due, nil)
         XCTAssertNil(Parse.study("", cal))
         XCTAssertNil(Parse.project(path: "p.md", "no front matter", cal))

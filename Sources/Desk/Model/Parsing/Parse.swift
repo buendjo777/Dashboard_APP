@@ -134,7 +134,18 @@ enum Parse {
     static func checks(_ lines: [String], from start: Int = 0) -> [(section: String, check: Check)] {
         var section = ""
         var result: [(String, Check)] = []
+        // Text inside `<!-- -->` is a note to the reader, such as an example of a task. A comment that never closes hides nothing.
+        let lastClose = lines.lastIndex { $0.contains("-->") } ?? -1
+        var inComment = false
         for index in lines.indices.dropFirst(start) {
+            let hidden = inComment
+            let opens = lines[index].range(of: "<!--", options: .backwards), closes = lines[index].range(of: "-->", options: .backwards)
+            if let opens, closes.map({ $0.lowerBound < opens.lowerBound }) ?? true {
+                inComment = index < lastClose
+            } else if closes != nil {
+                inComment = false
+            }
+            if hidden { continue }
             if let title = heading(lines[index]) {
                 section = title
             } else if let box = checkbox(lines[index]) {
